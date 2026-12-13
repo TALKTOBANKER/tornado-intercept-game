@@ -15,7 +15,7 @@ Repo GitHub phải có ĐÚNG 4 file này ở thư mục gốc (không nằm
 trong thư mục con nào). Đếm đủ 4 file và đúng dung lượng thì mới
 gửi aistudio đóng gói.
 
-  index.html       250.151 byte — toàn bộ game (giao diện,
+  index.html       252.693 byte — toàn bộ game (giao diện,
                      13 xe, 10 level, kịch bản Lebanon 2013,
                      cầu nối thanh toán + quảng cáo)
   three.module.js  1.272.972 byte — thư viện đồ họa 3D

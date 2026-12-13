@@ -219,6 +219,19 @@
   .adBtn:active { transform:scale(.97); }
   #trialBadge { display:none; margin-top:5px; background:linear-gradient(180deg,#ffc93c,#ff9d1c); color:#2a1800; font-weight:900; font-size:12px; letter-spacing:.08em; border-radius:8px; padding:3px 8px; text-align:center; }
   #btnBonusMenu { max-width:92vw; white-space:normal; line-height:1.25; }
+  #bannerSlot { position:fixed; left:0; right:0; bottom:0; height:calc(60px + env(safe-area-inset-bottom, 0px)); z-index:55; display:none; align-items:center; justify-content:center; background:rgba(8,12,10,.96); border-top:1px solid rgba(255,255,255,.16); pointer-events:none; }
+  body.bannerOn #bannerSlot { display:flex; }
+  #bannerLabel { color:rgba(255,255,255,.55); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  body.hasAds #bannerLabel { display:none; }
+  body.bannerOn #startScreen, body.bannerOn #garageScreen, body.bannerOn #levelScreen, body.bannerOn #howtoScreen { padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px)); }
+  body.bannerOn #startScreen h1 { font-size:clamp(30px,7.5vmin,60px); }
+  body.bannerOn #startScreen .bigBtn { margin-top:14px; }
+  body.bannerOn #startScreen .menuBtn { margin-top:8px; }
+  @media (max-aspect-ratio: 1/1){
+    body.bannerOn #previewSpacer { height:12vh; }
+    body.bannerOn #garageDetail { max-height:19vh; }
+    body.bannerOn #garageScreen { padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px)); }
+  }
   #panelLevel { top:8px; left:50%; transform:translateX(-50%); font-weight:900; font-size:clamp(12px,2.4vmin,16px); color:#ffd21f; letter-spacing:1px; display:none; }
   #howtoScreen, #levelScreen { justify-content:flex-start; }
   #levelScreen .sub2 { color:#cfe0e8; }
@@ -435,6 +448,7 @@
 <div id="imaxOverlay"><div class="streaks"></div><div class="vig"></div><div id="imaxLabel">IMAX</div></div>
 <div id="turretBtns"><button id="btnTurL" class="turBtn" aria-label="Turret left">‹</button><button id="btnTurR" class="turBtn" aria-label="Turret right">›</button></div>
 <button id="btnBackMenu">← Về menu</button>
+<div id="bannerSlot"><span id="bannerLabel">Quảng cáo</span></div>
 
 <script type="importmap">
 { "imports": { "three": "./three.module.js" } }
@@ -504,7 +518,7 @@ vi:{ dataPoints:'ĐIỂM DỮ LIỆU', tornadoStrength:'SỨC MẠNH LỐC XOÁY
  trialBtn:'LÁI THỬ — XEM QUẢNG CÁO', trialBadge:'LÁI THỬ', trialGranted:'Lái thử {v} cho lượt chơi tiếp theo!', trialEnded:'Hết lượt lái thử — đã về {v}',
  bonusBtn:'🎁 Xem quảng cáo nhận +100 điểm dữ liệu', bonusLeft:'còn {n} lượt hôm nay', bonusGranted:'+100 điểm dữ liệu!', bonusCap:'Đã hết 3 lượt nhận điểm hôm nay — mai quay lại nhé!',
  reviveBtn:'HỒI PHỤC — XEM QUẢNG CÁO', reviveGranted:'Đã hồi phục! Xe còn 60% sức bền — tiếp tục nào!',
- adsPreview:'Quảng cáo có trong bản app', adNotReady:'Quảng cáo chưa sẵn sàng, thử lại sau',
+ adsPreview:'Quảng cáo có trong bản app', adNotReady:'Quảng cáo chưa sẵn sàng, thử lại sau', adLabel:'Quảng cáo',
  previewRestore:'Bản thử web: khôi phục mua hàng hoạt động trong bản app.',
  checkingPurchases:'Đang kiểm tra các gói đã mua…', chosenToast:'Đã chọn {v} — sẵn sàng săn bão!',
  yielded:'{name} nhường đường!', aiStopScan:'{name} dừng lại quét lốc xoáy!', aiProbe:'{name} đã thả đầu dò!', aiScanning:'{name} đang quét lốc xoáy EF{ef}!',
@@ -571,7 +585,7 @@ en:{ dataPoints:'DATA POINTS', tornadoStrength:'TORNADO STRENGTH', distance:'DIS
  trialBtn:'TRIAL DRIVE — WATCH AD', trialBadge:'TRIAL', trialGranted:'Trial drive: {v} for your next run!', trialEnded:'Trial over — back to {v}',
  bonusBtn:'🎁 Watch ad for +100 data points', bonusLeft:'{n} left today', bonusGranted:'+100 data points!', bonusCap:'Daily limit reached (3/3) — come back tomorrow!',
  reviveBtn:'REPAIR & CONTINUE — WATCH AD', reviveGranted:'Repaired! Vehicle at 60% health — keep going!',
- adsPreview:'Ads available in the app version', adNotReady:'Ad not ready yet, try again later',
+ adsPreview:'Ads available in the app version', adNotReady:'Ad not ready yet, try again later', adLabel:'Ad',
  previewRestore:'Web preview: restoring purchases works in the app version.',
  checkingPurchases:'Checking your purchases…', chosenToast:'{v} selected — ready to chase!',
  yielded:'{name} yielded!', aiStopScan:'{name} stopped to scan the tornado!', aiProbe:'{name} deployed a probe!', aiScanning:'{name} is scanning the EF{ef} tornado!',
@@ -622,7 +636,7 @@ function applyLang(){
   set('btnWinMenu',t('menuBtn')); set('garageTitle',t('garageTitle'));
   set('previewHint',t('previewHint')); set('cardsHint',t('cardsHint')); set('garageNote',t('garageNote'));
   set('btnRestore',t('restore')); set('btnGarageClose',t('close'));
-  set('btnTrial',t('trialBtn')); set('btnRevive',t('reviveBtn')); set('btnSignalRevive',t('reviveBtn'));
+  set('btnTrial',t('trialBtn')); set('btnRevive',t('reviveBtn')); set('btnSignalRevive',t('reviveBtn')); set('bannerLabel',t('adLabel'));
   if(typeof refreshAdUI==='function') refreshAdUI();
   document.querySelectorAll('.langLbl').forEach(el=>el.textContent=t('langLabel'));
   document.querySelectorAll('.langBtn').forEach(b=>b.classList.toggle('sel', b.dataset.lang===LANG));
@@ -1840,7 +1854,7 @@ function updateCallouts(){
 }
 function updateLabelsBtn(){ const b=document.getElementById('btnCallouts'); if(b) b.textContent=t('labelsBtn')+(calloutsOn?' ✓':' ✕'); }
 
-function previewVehicle(id){ swapModel(getModel(id)); garageYaw=.7; garagePitch=0; garageZoom=VEHICLES[id].kind==='semi'?(camera.aspect<1?30:17.5):(camera.aspect<1?19.5:10.5); garageAutoT=0; buildCallouts(id); }
+function previewVehicle(id){ swapModel(getModel(id)); garageYaw=.7; garagePitch=0; garageZoom=VEHICLES[id].kind==='semi'?(camera.aspect<1?30:17.5):(camera.aspect<1?19.5:10.5); if(document.body.classList.contains('bannerOn')) garageZoom*=1.18; garageAutoT=0; buildCallouts(id); }
 // damage smoke sprites (shared, emitted from current player vehicle)
 const vehSmoke=[];
 for(let i=0;i<16;i++){ const sm=new THREE.SpriteMaterial({ map:cloudTex, color:0x4c5154, transparent:true, opacity:0, depthWrite:false });
@@ -2312,8 +2326,8 @@ function resetGame(mode='free', levelIdx=0){
   hud.toast.classList.remove('show');
 }
 function startGame(){ startFree(); }
-function pauseGame(){ if(game.state!=='playing') return; game.state='paused'; $('pauseScreen').style.display='flex'; setBackVisible(true); pushSubState(); }
-function resumeGame(){ if(game.state!=='paused') return; game.state='playing'; $('pauseScreen').style.display='none'; setBackVisible(false); AudioSys.init(); }
+function pauseGame(){ if(game.state!=='playing') return; game.state='paused'; $('pauseScreen').style.display='flex'; setBackVisible(true); pushSubState(); syncBanner(); }
+function resumeGame(){ if(game.state!=='paused') return; game.state='playing'; $('pauseScreen').style.display='none'; setBackVisible(false); AudioSys.init(); syncBanner(); }
 function gameOver(){
   if(game.mode==='level'){ levelFail(t('failDestroyed')); return; }
   game.state='over';
@@ -2704,10 +2718,30 @@ function restorePurchases(){
 
 
 /* ================= ads (AdMob via Android bridge) ================= */
+/* AdMob unit IDs — the native Android wrapper uses these; the web side only calls the bridge.
+   App ID: ca-app-pub-3785297962335569~4451185080
+   Rewarded: ca-app-pub-3785297962335569/9432883174
+   Interstitial: ca-app-pub-3785297962335569/5572695060
+   Banner: ca-app-pub-3785297962335569/9489382639 */
+const ADMOB_IDS={ app:'ca-app-pub-3785297962335569~4451185080', rewarded:'ca-app-pub-3785297962335569/9432883174', interstitial:'ca-app-pub-3785297962335569/5572695060', banner:'ca-app-pub-3785297962335569/9489382639' };
 function adsBridge(){ return window.AndroidAds||null; }
-let bannerWanted=false, lastBannerState=null;
-function setBanner(show){ bannerWanted=!!show; const A=adsBridge(); if(!A) return; try{ if(show&&typeof A.showBanner==='function') A.showBanner(); else if(!show&&typeof A.hideBanner==='function') A.hideBanner(); }catch(e){} }
-function syncBanner(){ setBanner(game.state!=='playing'); }
+let bannerShown=false;
+function bannerWanted(){
+  const vis=id=>{ const el=$(id); return el&&getComputedStyle(el).display!=='none'; };
+  // topmost screen wins: briefing/pause/win/lose/signal suppress the banner even if a menu sits beneath
+  for(const id of ['briefScreen','pauseScreen','winScreen','overScreen','signalScreen']) if(vis(id)) return false;
+  for(const id of ['garageScreen','levelScreen','howtoScreen','startScreen']) if(vis(id)) return true;
+  return false;
+}
+function syncBanner(){
+  const want=bannerWanted();
+  document.body.classList.toggle('bannerOn', want);
+  document.body.classList.toggle('hasAds', !!adsBridge());
+  if(want===bannerShown) return;
+  bannerShown=want;
+  const A=adsBridge();
+  if(A){ try{ if(want&&A.showBanner) A.showBanner(); else if(!want&&A.hideBanner) A.hideBanner(); }catch(e){} }
+}
 let pendingAd=null;
 let trialVehId=null, trialActive=false, trialPrevVehId=null;
 let bonusPending=0; try{ bonusPending=+localStorage.getItem('tornado_bonus_pending')||0; }catch(e){}
@@ -2775,7 +2809,7 @@ function grantRevive(){
   let target=40;
   if(game.mode==='level'){ const L=LEVELS[game.levelIdx]; if(L&&L.maxDamage) target=Math.min(40, Math.max(5,L.maxDamage-15)); }
   game.damage=target; game.overT=0;
-  const dx=vehState.pos.x-tor.pos.x, dz=vehState.pos.z-tor.pos.z, dd=Math.hypot(dx,dz)||1, safe=tor.damageR*1.7;
+  const dx=vehState.pos.x-tor.pos.x, dz=vehState.pos.z-tor.pos.z, dd=Math.hypot(dx,dz)||1, safe=tor.damageR*1.9;
   vehState.pos.x=clamp(tor.pos.x+dx/dd*safe,-290,290); vehState.pos.z=clamp(tor.pos.z+dz/dd*safe,-290,290);
   vehState.speed=0; vehState.vel&&vehState.vel.set(0,0,0);
   stopStatic();
@@ -2798,7 +2832,7 @@ function maybeInterstitial(){
 }
 window.__ads={ request:requestRewarded, grantTrial, grantBonus, grantRevive, interstitial:maybeInterstitial,
   state:()=>({ trialVehId, trialActive, trialPrevVehId, bonusPending, bonusUsed:bonusUsedToday(), bonusLeft:bonusRemaining(), adRunsCompleted, adRunsSince, adLastShownAt, revived:!!game.revived, pending:pendingAd }),
-  setLastShown:v=>{ adLastShownAt=v; }, resetCaps:()=>{ adRunsCompleted=0; adRunsSince=0; adLastShownAt=0; }, banner:()=>bannerWanted, syncBanner };
+  setLastShown:v=>{ adLastShownAt=v; }, resetCaps:()=>{ adRunsCompleted=0; adRunsSince=0; adLastShownAt=0; }, banner:()=>bannerShown, syncBanner, ids:ADMOB_IDS };
 
 /* ================= garage ================= */
 let garageSel='srv1', garageReturn='start', garageHighlightWind=0;
@@ -2882,7 +2916,7 @@ function openGarage(from){
   $('garageScreen').style.display='flex';
   $('startScreen').style.display='none'; $('pauseScreen').style.display='none'; $('overScreen').style.display='none';
   garageSel=playerVehId; previewVehicle(garageSel);
-  refreshGarage({scroll:true}); checkOwnership(); setBackVisible(true); pushSubState();
+  refreshGarage({scroll:true}); checkOwnership(); setBackVisible(true); pushSubState(); syncBanner();
 }
 function closeGarage(){
   garageHighlightWind=0;
@@ -2893,7 +2927,7 @@ function closeGarage(){
   if(garageReturn==='paused'||garageReturn==='playing'){ game.state='paused'; $('pauseScreen').style.display='flex'; }
   else if(garageReturn==='upgrade'){ game.state='start'; renderLevels(); $('levelScreen').style.display='flex'; setBackVisible(true); }
   else { game.state='start'; $('startScreen').style.display='flex'; }
-  syncVehicleMesh(0);
+  syncVehicleMesh(0); syncBanner();
 }
 
 /* ================= AI companion chasers ================= */
@@ -3264,12 +3298,12 @@ function updateMenuHint(){
   $('playHint').textContent = nx>=0 ? t('continueHint',{n:nx+1,ef:LEVELS[nx].ef}) : t('allDoneHint');
   $('bestScoreStart').textContent=game.best>0? t('bestFree',{n:game.best}):'';
 }
-function hideOverlays(){ setBackVisible(false); stopStatic(); ['startScreen','pauseScreen','overScreen','garageScreen','levelScreen','howtoScreen','winScreen','briefScreen','signalScreen'].forEach(id=>$(id).style.display='none'); }
+function hideOverlays(){ setBackVisible(false); stopStatic(); ['startScreen','pauseScreen','overScreen','garageScreen','levelScreen','howtoScreen','winScreen','briefScreen','signalScreen'].forEach(id=>$(id).style.display='none'); syncBanner(); }
 function toMenu(){
-  endTrial();
+  endTrial(); syncBanner();
   stopStatic(); setCamMode('chase');
   setBackVisible(false);
-  game.state='start'; hideOverlays(); $('startScreen').style.display='flex';
+  game.state='start'; hideOverlays(); $('startScreen').style.display='flex'; syncBanner();
   updateMenuHint();
   game.siren=false; $('btnSiren').classList.remove('active');
 }
@@ -3292,7 +3326,7 @@ function startStatic(){
 function stopStatic(){ if(staticTimer){ clearInterval(staticTimer); staticTimer=null; } }
 function openBriefing(){
   renderLevels();
-  $('levelScreen').style.display='none'; $('briefScreen').style.display='flex'; setBackVisible(true); pushSubState();
+  $('levelScreen').style.display='none'; $('briefScreen').style.display='flex'; setBackVisible(true); pushSubState(); syncBanner();
 }
 function startScenario(){
   AudioSys.init(); resetGame('scenario',0);
@@ -3406,17 +3440,17 @@ function renderLevels(){
 }
 $('btnPlay').addEventListener('click', quickPlay);
 $('btnFree').addEventListener('click', startFree);
-$('btnLevels').addEventListener('click', ()=>{ renderLevels(); $('levelScreen').style.display='flex'; $('levelGridWrap').scrollTop=0; setBackVisible(true); pushSubState(); });
+$('btnLevels').addEventListener('click', ()=>{ renderLevels(); $('levelScreen').style.display='flex'; $('levelGridWrap').scrollTop=0; setBackVisible(true); pushSubState(); syncBanner(); });
 $('scenarioCard').addEventListener('click', openBriefing);
 $('btnBriefStart').addEventListener('click', startScenario);
-$('btnBriefBack').addEventListener('click', ()=>{ $('briefScreen').style.display='none'; $('levelScreen').style.display='flex'; });
+$('btnBriefBack').addEventListener('click', ()=>{ $('briefScreen').style.display='none'; $('levelScreen').style.display='flex'; syncBanner(); });
 $('btnSignalRetry').addEventListener('click', startScenario);
 $('btnSignalMenu').addEventListener('click', toMenu);
 $('btnSignalGarage').addEventListener('click', ()=>openUpgradeGarage(190));
 $('btnUpgradeGarage').addEventListener('click', ()=>openUpgradeGarage(currentMaxWind()));
-$('btnLevelBack').addEventListener('click', ()=>{ $('levelScreen').style.display='none'; setBackVisible(false); });
-$('btnHowto').addEventListener('click', ()=>{ $('howtoScreen').style.display='flex'; $('howtoBody').scrollTop=0; setBackVisible(true); pushSubState(); });
-$('btnHowtoBack').addEventListener('click', ()=>{ $('howtoScreen').style.display='none'; setBackVisible(false); });
+$('btnLevelBack').addEventListener('click', ()=>{ $('levelScreen').style.display='none'; setBackVisible(false); syncBanner(); });
+$('btnHowto').addEventListener('click', ()=>{ $('howtoScreen').style.display='flex'; $('howtoBody').scrollTop=0; setBackVisible(true); pushSubState(); syncBanner(); });
+$('btnHowtoBack').addEventListener('click', ()=>{ $('howtoScreen').style.display='none'; setBackVisible(false); syncBanner(); });
 $('btnNextLevel').addEventListener('click', ()=>startLevel(Math.min(game.levelIdx+1, LEVELS.length-1)));
 $('btnWinReplay').addEventListener('click', ()=>startLevel(game.levelIdx));
 $('btnWinMenu').addEventListener('click', toMenu);
@@ -3429,7 +3463,7 @@ window.__scenario={ start:startScenario, brief:openBriefing, subs:()=>subvortice
   signal:signalLost, win:scenarioWin, upgrade:openUpgradeGarage, highlight:()=>garageHighlightWind };
 
 const clock=new THREE.Clock();
-let hudT=0, timeScale=1;
+let hudT=0, bannerT=0, timeScale=1;
 window.__setTimeScale=s=>{ timeScale=s; };
 function loop(){
   requestAnimationFrame(loop);
@@ -3446,7 +3480,7 @@ function loop(){
     updateCamera(dt);
   }
   hudT-=dt; if(hudT<=0){ updateHUD(); hudT=.08; }
-  if(game.state!==lastBannerState){ lastBannerState=game.state; syncBanner(); }
+  bannerT-=dt; if(bannerT<=0){ syncBanner(); bannerT=.25; }
   drawRadar(dt);
   renderer.render(scene,camera);
   if(!window.__ready) window.__ready=true;
@@ -3471,6 +3505,7 @@ vehState.pos.set(0,0,30); tor.pos.set(55,0,-130); tor.heading=2.2;
 buildAIVehicles(); resetAI();
 checkOwnership(); setTimeout(checkOwnership,1800);
 applyLang();
+syncBanner();
 syncVehicleMesh(0);
 /* best score text set by applyLang */
 onResize(); loop();
